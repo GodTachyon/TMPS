@@ -84,11 +84,14 @@ const publications = defineCollection({
 // can be tagged to the topic it belongs to.
 const research = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/research" }),
-  schema: z.object({
-    title: z.string(),
-    blurb: z.string(),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      blurb: z.string(),
+      photo: image().optional(),
+      photoCaption: z.string().optional(),
+      order: z.number().default(0),
+    }),
 });
 
 // Lab Life — photo gallery.

@@ -47,6 +47,10 @@ For a longer write-up on the Research page itself (multiple paragraphs, project 
 etc.), write it in the **Markdown body** below the frontmatter, with a **blank line between each
 paragraph** (standard Markdown) — not inside the `blurb:` string, which folds onto one line.
 
+A topic can also have a photo on the Research page: drop an image in `src/assets/research/` and
+add `photo: ../../assets/research/<filename>.jpg` (and optionally `photoCaption: "..."`) to that
+topic's frontmatter.
+
 > **Prompt:** “Replace the example research topics with mine: ___, ___, ___. Create one file per
 > topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`), and add the matching
 > slugs to the `areas` enum in `src/content.config.ts` so publications can be tagged to them. Keep
