@@ -3,6 +3,7 @@ name: "Selcuk Kizilcaoglu"
 status: current
 group: PhD Students
 role: "PhD Student"
+headshot: ../../assets/people/kizilcaoglu.JPG
 order: 6
 featured: false
 ---
