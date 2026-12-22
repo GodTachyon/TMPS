@@ -47,9 +47,19 @@ For a longer write-up on the Research page itself (multiple paragraphs, project 
 etc.), write it in the **Markdown body** below the frontmatter, with a **blank line between each
 paragraph** (standard Markdown) — not inside the `blurb:` string, which folds onto one line.
 
-A topic can also have a photo on the Research page: drop an image in `src/assets/research/` and
-add `photo: ../../assets/research/<filename>.jpg` (and optionally `photoCaption: "..."`) to that
-topic's frontmatter.
+A topic can also have one or more photos on the Research page: drop images in
+`src/assets/research/` and list them under `gallery:` in that topic's frontmatter, e.g.
+
+```yaml
+gallery:
+  - photo: ../../assets/research/one.jpg
+    caption: "Optional caption"
+  - photo: ../../assets/research/two.jpg
+```
+
+(a single photo is just a one-item list). Don't repeat `photo:`/`caption:` as separate top-level
+keys for each image — YAML silently keeps only the last of any repeated key, so earlier ones
+would vanish; always use the `gallery:` list for more than one photo.
 
 A topic can also link out to an external page (e.g. a VKI facility page, a project website) via
 `link: { label: "...", url: "https://..." }` in its frontmatter — rendered as a small arrow link

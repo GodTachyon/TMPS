@@ -88,8 +88,18 @@ const research = defineCollection({
     z.object({
       title: z.string(),
       blurb: z.string(),
-      photo: image().optional(),
-      photoCaption: z.string().optional(),
+      // One or more photos for the Research page (a single photo is a
+      // one-item list). Each file name must be unique in the frontmatter, so
+      // several photos need this array — repeating `photo:`/`photoCaption:`
+      // keys would silently keep only the last pair.
+      gallery: z
+        .array(
+          z.object({
+            photo: image(),
+            caption: z.string().optional(),
+          }),
+        )
+        .default([]),
       link: z
         .object({
           label: z.string(),

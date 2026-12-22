@@ -62,19 +62,23 @@ const groups = await getResearchGroups(4);
                     </span>
                   </a>
                 )}
-                {area.photo && (
-                  <figure class="mt-6 max-w-3xl">
-                    <Image
-                      src={area.photo}
-                      alt={area.photoCaption ?? area.label}
-                      widths={[640, 1200, 1800]}
-                      sizes="(min-width: 1024px) 768px, 100vw"
-                      class="w-full rounded-xl border border-slate-200 object-cover shadow-sm"
-                    />
-                    {area.photoCaption && (
-                      <figcaption class="mt-2 text-sm text-slate-600">{area.photoCaption}</figcaption>
-                    )}
-                  </figure>
+                {area.gallery.length > 0 && (
+                  <div class="mt-6 grid max-w-3xl gap-6 sm:grid-cols-2">
+                    {area.gallery.map((item) => (
+                      <figure>
+                        <Image
+                          src={item.photo}
+                          alt={item.caption ?? area.label}
+                          widths={[400, 800]}
+                          sizes="(min-width: 1024px) 400px, 50vw"
+                          class="aspect-[4/3] w-full rounded-xl border border-slate-200 object-cover shadow-sm"
+                        />
+                        {item.caption && (
+                          <figcaption class="mt-2 text-sm text-slate-600">{item.caption}</figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
                 )}
                 <div class="mt-6">
                   {area.pubs.length > 0 ? (
