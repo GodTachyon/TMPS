@@ -9,7 +9,7 @@ gallery:
 order: 3
 ---
 
-This research covers several projects on how hazardous material disperses after an accidental or explosive release. The work started with the SCUD project, funded by CEA Gramat, who aimed at characterizing the dispersion of powder after an explosion, in free field and in urban environment.
+This research covers several projects investigating experimentally hazardous material dispersion after an accidental or explosive release. The work started with the SCUD project, funded by CEA Gramat, who aimed at characterizing the dispersion of powder after an explosion, in free field and in urban environment.
 
 In SHADE, funded by CEA Gramat, the team studies supersonic jets released into a crossflow. Following earlier tests at ambient temperature, the facility was adapted to study under-expanded jets heated to 280 °C, and the results have appeared in several conference and journal papers.
 
