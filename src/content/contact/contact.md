@@ -6,6 +6,8 @@ address:
   - "72 Chaussée de Waterloo"
   - "1640 Rhode-Saint-Genèse, Belgium"
 email: delphine.laboureur@vki.ac.be
+photo: ../../assets/contact/P1026468.jpg
+photoCaption: "The TMPS team"   # optional
 mapQuery: "72 Chaussee de Waterloo, 1640 Rhode-Saint-Genese, Belgium"
 links:
   website: https://www.vki.ac.be
