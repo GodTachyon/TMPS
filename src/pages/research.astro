@@ -49,6 +49,19 @@ const groups = await getResearchGroups(4);
                     <area.Content />
                   </div>
                 )}
+                {area.link && (
+                  <a
+                    href={area.link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                  >
+                    {area.link.label}
+                    <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </a>
+                )}
                 {area.photo && (
                   <figure class="mt-6 max-w-3xl">
                     <Image

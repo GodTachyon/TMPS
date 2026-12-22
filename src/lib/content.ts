@@ -68,6 +68,7 @@ export async function getResearchGroups(limit = 4) {
         blurb: t.data.blurb,
         photo: t.data.photo,
         photoCaption: t.data.photoCaption,
+        link: t.data.link,
         Content: hasBody ? Content : null,
         pubs: all.slice(0, limit),
         total: all.length,

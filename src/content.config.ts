@@ -90,6 +90,12 @@ const research = defineCollection({
       blurb: z.string(),
       photo: image().optional(),
       photoCaption: z.string().optional(),
+      link: z
+        .object({
+          label: z.string(),
+          url: z.url(),
+        })
+        .optional(),
       order: z.number().default(0),
     }),
 });

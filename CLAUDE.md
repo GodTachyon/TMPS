@@ -51,6 +51,10 @@ A topic can also have a photo on the Research page: drop an image in `src/assets
 add `photo: ../../assets/research/<filename>.jpg` (and optionally `photoCaption: "..."`) to that
 topic's frontmatter.
 
+A topic can also link out to an external page (e.g. a VKI facility page, a project website) via
+`link: { label: "...", url: "https://..." }` in its frontmatter — rendered as a small arrow link
+on the Research page.
+
 > **Prompt:** “Replace the example research topics with mine: ___, ___, ___. Create one file per
 > topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`), and add the matching
 > slugs to the `areas` enum in `src/content.config.ts` so publications can be tagged to them. Keep
