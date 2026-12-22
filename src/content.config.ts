@@ -107,21 +107,24 @@ const labLife = defineCollection({
 // Contact details — a single entry (src/content/contact/contact.md).
 const contact = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/contact" }),
-  schema: z.object({
-    address: z.array(z.string()),
-    email: z.email(),
-    phone: z.string().optional(),
-    mapQuery: z.string(),
-    links: z
-      .object({
-        website: z.url().optional(),
-        scholar: z.url().optional(),
-        linkedin: z.url().optional(),
-        twitter: z.url().optional(),
-        github: z.url().optional(),
-      })
-      .default({}),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      address: z.array(z.string()),
+      email: z.email(),
+      phone: z.string().optional(),
+      mapQuery: z.string(),
+      photo: image().optional(),
+      photoCaption: z.string().optional(),
+      links: z
+        .object({
+          website: z.url().optional(),
+          scholar: z.url().optional(),
+          linkedin: z.url().optional(),
+          twitter: z.url().optional(),
+          github: z.url().optional(),
+        })
+        .default({}),
+    }),
 });
 
 export const collections = { people, publications, research, labLife, contact };
