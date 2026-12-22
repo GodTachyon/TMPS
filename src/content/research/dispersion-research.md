@@ -3,9 +3,9 @@ title: "Dispersion research"
 blurb: "This research covers several projects on how hazardous material disperses after an accidental or explosive release."
 gallery:
   - photo: ../../assets/research/DispersionExplosion.PNG
-    caption: "Talc dispersion in the VKI L1 wind tunnel"
-  - photo: ../../assets/research/SupersonicJet.PNG
-    caption: "Underexpanded jet dispersion"
+    caption: "Talc dispersion in the VKI L1 wind tunnel in a T junction"
+  - photo: ../../assets/research/DispersionExplosion2.PNG
+    caption: "Talc dispersion in the VKI L1 wind tunnel in free field"
 order: 3
 ---
 
