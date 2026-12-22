@@ -4,6 +4,7 @@ status: current
 group: Faculty
 role: "Professor"
 title: "Research Group Leader — Thermal Management and Process Safety REG"
+headshot: ../../assets/people/Delphine_Laboureur.webp
 links:
   email: delphine.laboureur@vki.ac.be
   scholar: https://scholar.google.com/citations?user=kU0VsS4AAAAJ&hl=fr
