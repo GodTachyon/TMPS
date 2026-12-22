@@ -5,6 +5,7 @@ group: Project Office
 role: "Test Engineer"
 links:
   linkedin: https://www.linkedin.com/in/aiman-ouazzani-86a97b251/
+headshot: ../../assets/people/Ouazzani.jpg
 order: 4
 featured: false
 ---

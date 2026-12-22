@@ -3,6 +3,7 @@ name: "Aslid Beril Ejder"
 status: current
 group: PhD Students
 role: "PhD Student"
+headshot: ../../assets/people/Ejder.JPG
 order: 3
 featured: false
 ---

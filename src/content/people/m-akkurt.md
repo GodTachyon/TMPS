@@ -5,6 +5,7 @@ group: Project Office
 role: "Research Engineer"
 links:
   linkedin: https://www.linkedin.com/in/muhsin-can-akkurt/
+headshot: ../../assets/people/Akkurt.png
 order: 2
 featured: false
 ---
