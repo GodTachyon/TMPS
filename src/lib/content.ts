@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export type Person = CollectionEntry<"people">;
 export type Publication = CollectionEntry<"publications">;
@@ -50,20 +50,29 @@ export async function getFilterGroups(): Promise<{ title: string; slugs: AreaSlu
   ];
 }
 
-/** Research-page groups → each topic with its most-recent pubs (capped) + total count. Topics
- * always appear, even with zero publications, so the page reads as a topic overview. */
+/** Research-page groups → each topic with its most-recent pubs (capped) + total count, plus the
+ * topic's rendered Markdown body (an extended write-up, when the file has one — the blurb alone
+ * stays the short lead-in). Topics always appear, even with zero publications, so the page reads
+ * as a topic overview. */
 export async function getResearchGroups(limit = 4) {
   const [topics, pubs] = await Promise.all([getTopics(), getPublications()]);
-  return [
-    {
-      title: "Research topics",
-      areas: topics.map((t) => {
-        const slug = t.id as AreaSlug;
-        const all = pubs.filter((p) => p.data.areas.includes(slug));
-        return { slug, label: t.data.title, blurb: t.data.blurb, pubs: all.slice(0, limit), total: all.length };
-      }),
-    },
-  ];
+  const areas = await Promise.all(
+    topics.map(async (t) => {
+      const slug = t.id as AreaSlug;
+      const all = pubs.filter((p) => p.data.areas.includes(slug));
+      const { Content } = await render(t);
+      const hasBody = (t.body ?? "").trim().length > 0;
+      return {
+        slug,
+        label: t.data.title,
+        blurb: t.data.blurb,
+        Content: hasBody ? Content : null,
+        pubs: all.slice(0, limit),
+        total: all.length,
+      };
+    }),
+  );
+  return [{ title: "Research topics", areas }];
 }
 
 /** Count of publications per area slug (for filter-chip labels). */

@@ -43,7 +43,12 @@ const groups = await getResearchGroups(4);
                   )}
                 </div>
                 <p class="mt-2 max-w-3xl text-slate-600">{area.blurb}</p>
-                <div class="mt-4">
+                {area.Content && (
+                  <div class="prose-content mt-4 max-w-3xl space-y-4 text-slate-700">
+                    <area.Content />
+                  </div>
+                )}
+                <div class="mt-6">
                   {area.pubs.length > 0 ? (
                     <PubList pubs={area.pubs} />
                   ) : (

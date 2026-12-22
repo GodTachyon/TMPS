@@ -42,6 +42,11 @@ Each topic is one Markdown file in `src/content/research/` — `title`, `blurb`,
 drive the Research page, the homepage "Research areas" cards, and the Publications filter chips,
 so adding, renaming, or reordering a topic is just editing files, no code changes.
 
+`blurb` is the short, one-sentence lead-in shown on the homepage cards — keep it to one sentence.
+For a longer write-up on the Research page itself (multiple paragraphs, project descriptions,
+etc.), write it in the **Markdown body** below the frontmatter, with a **blank line between each
+paragraph** (standard Markdown) — not inside the `blurb:` string, which folds onto one line.
+
 > **Prompt:** “Replace the example research topics with mine: ___, ___, ___. Create one file per
 > topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`), and add the matching
 > slugs to the `areas` enum in `src/content.config.ts` so publications can be tagged to them. Keep
