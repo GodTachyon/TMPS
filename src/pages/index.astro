@@ -7,7 +7,7 @@ import {
   getPublications,
   featuredMatcher,
   featuredSorter,
-  AREA_LABELS,
+  getTopics,
 } from "../lib/content";
 import PubList from "../components/PubList.astro";
 import { withBase } from "../lib/url";
@@ -22,30 +22,19 @@ const recent = pubs
   .slice(0, 5);
 
 // Most recent lab-life photo, if any, for the homepage teaser.
-const galleryItems = (await getCollection("gallery")).sort(
+const galleryItems = (await getCollection("labLife")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 const labPhoto = galleryItems[0];
 
-// Homepage "Research areas" cards, mirroring the Research page topics.
-const themes = [
-  {
-    slug: "heat-exchangers-am",
-    body: "Experimental characterization of heat exchangers produced by additive manufacturing.",
-  },
-  {
-    slug: "multiphase-heat-transfer",
-    body: "Numerical and experimental study of single- and multiphase heat transfer.",
-  },
-  {
-    slug: "dispersion-research",
-    body: "Dispersion and explosion research for improved process safety.",
-  },
-  {
-    slug: "ionic-propulsion",
-    body: "Investigation of ionic propulsion concepts and their underlying physics.",
-  },
-].map((t) => ({ title: AREA_LABELS[t.slug as keyof typeof AREA_LABELS], href: `/research#${t.slug}`, body: t.body }));
+// Homepage "Research areas" cards, mirroring the Research page topics
+// (content-driven — add/edit files in src/content/research/).
+const topics = await getTopics();
+const themes = topics.map((t) => ({
+  title: t.data.title,
+  href: `/research#${t.id}`,
+  body: t.data.blurb,
+}));
 ---
 
 <BaseLayout>

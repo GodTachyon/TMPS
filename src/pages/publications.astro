@@ -3,10 +3,12 @@ import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
 import { site } from "../data/site";
-import { getPublications, getAreaCounts, AREA_LABELS, FILTER_GROUPS } from "../lib/content";
+import { getPublications, getAreaCounts, getAreaLabels, getFilterGroups } from "../lib/content";
 
 const pubs = await getPublications();
 const areaCounts = await getAreaCounts();
+const AREA_LABELS = await getAreaLabels();
+const FILTER_GROUPS = await getFilterGroups();
 const areaChips = FILTER_GROUPS.flatMap((g) => g.slugs);
 
 const chip =

@@ -2,9 +2,11 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Person = CollectionEntry<"people">;
 export type Publication = CollectionEntry<"publications">;
+export type Topic = CollectionEntry<"research">;
 
 // Tag vocabulary (must match the `areas` enum in content.config.ts). A paper may
-// carry several — a research topic plus a publication-type facet.
+// carry several — a research topic (one .md file per topic in
+// src/content/research/, slug = filename) plus a publication-type facet.
 export type AreaSlug =
   | "heat-exchangers-am"
   | "multiphase-heat-transfer"
@@ -13,71 +15,48 @@ export type AreaSlug =
   | "review"
   | "letter";
 
-export const AREA_LABELS: Record<AreaSlug, string> = {
-  "heat-exchangers-am": "Characterization of heat exchangers in additive manufacturing",
-  "multiphase-heat-transfer": "Multiphase heat transfer",
-  "dispersion-research": "Dispersion research",
-  "ionic-propulsion": "Ionic propulsion",
+const TYPE_LABELS: Record<"review" | "letter", string> = {
   review: "Review",
   letter: "Letter / commentary",
 };
 
-// Research-page sections, grouped, with blurbs.
-export const RESEARCH_GROUPS: { title: string; areas: { slug: AreaSlug; blurb: string }[] }[] = [
-  {
-    title: "Research topics",
-    areas: [
-      {
-        slug: "heat-exchangers-am",
-        blurb:
-          "Experimental characterization of heat exchangers produced by additive manufacturing, " +
-          "combining advanced diagnostics with performance and reliability assessment.",
-      },
-      {
-        slug: "multiphase-heat-transfer",
-        blurb:
-          "Numerical and experimental study of single- and multiphase heat transfer, in strong " +
-          "collaboration with the Liquid Metal and Industrial Flow REG.",
-      },
-      {
-        slug: "dispersion-research",
-        blurb:
-          "Dispersion and explosion research aimed at improving process safety and understanding " +
-          "catastrophic release events.",
-      },
-      {
-        slug: "ionic-propulsion",
-        blurb: "Investigation of ionic propulsion concepts and their underlying physical mechanisms.",
-      },
-    ],
-  },
-];
+/** Research topics in display order — add/edit files in src/content/research/. */
+export async function getTopics(): Promise<Topic[]> {
+  const topics = await getCollection("research");
+  return topics.sort((a, b) => a.data.order - b.data.order);
+}
 
-// Publications filter chips, grouped (slugs reference AREA_LABELS).
-export const FILTER_GROUPS: { title: string; slugs: AreaSlug[] }[] = [
-  {
-    title: "Topic",
-    slugs: [
-      "heat-exchangers-am",
-      "multiphase-heat-transfer",
-      "dispersion-research",
-      "ionic-propulsion",
-    ],
-  },
-  { title: "Type", slugs: ["review", "letter"] },
-];
+/** slug -> display label, for every area tag (research topics + publication types). */
+export async function getAreaLabels(): Promise<Record<AreaSlug, string>> {
+  const topics = await getTopics();
+  const labels = { ...TYPE_LABELS } as Record<AreaSlug, string>;
+  for (const t of topics) labels[t.id as AreaSlug] = t.data.title;
+  return labels;
+}
 
-/** Research-page groups → each area with its most-recent pubs (capped) + total count. Areas
+/** Publications filter chips, grouped (topics from the content collection, then type). */
+export async function getFilterGroups(): Promise<{ title: string; slugs: AreaSlug[] }[]> {
+  const topics = await getTopics();
+  return [
+    { title: "Topic", slugs: topics.map((t) => t.id as AreaSlug) },
+    { title: "Type", slugs: ["review", "letter"] },
+  ];
+}
+
+/** Research-page groups → each topic with its most-recent pubs (capped) + total count. Topics
  * always appear, even with zero publications, so the page reads as a topic overview. */
 export async function getResearchGroups(limit = 4) {
-  const pubs = await getPublications();
-  return RESEARCH_GROUPS.map((g) => ({
-    title: g.title,
-    areas: g.areas.map((a) => {
-      const all = pubs.filter((p) => p.data.areas.includes(a.slug));
-      return { slug: a.slug, label: AREA_LABELS[a.slug], blurb: a.blurb, pubs: all.slice(0, limit), total: all.length };
-    }),
-  }));
+  const [topics, pubs] = await Promise.all([getTopics(), getPublications()]);
+  return [
+    {
+      title: "Research topics",
+      areas: topics.map((t) => {
+        const slug = t.id as AreaSlug;
+        const all = pubs.filter((p) => p.data.areas.includes(slug));
+        return { slug, label: t.data.title, blurb: t.data.blurb, pubs: all.slice(0, limit), total: all.length };
+      }),
+    },
+  ];
 }
 
 /** Count of publications per area slug (for filter-chip labels). */

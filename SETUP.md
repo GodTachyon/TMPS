@@ -77,6 +77,6 @@ to your Scholar profile by title and writes `citations:`/`scholarUrl:` into each
 
 ## 6. Keep it updated
 
-- **New papers / people / photos:** add Markdown files under `src/content/…` (Claude can do this).
+- **New papers / people / research topics / photos:** add Markdown files under `src/content/…`
+  (Claude can do this).
 - **Anything you push to the default branch redeploys automatically.**
-- The figures gallery only shows entries with `rightsConfirmed: true` — keep that honest.

@@ -79,9 +79,21 @@ const publications = defineCollection({
   }),
 });
 
-// Gallery — lab-life photos.
-const gallery = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/gallery" }),
+// Research topics — drive the Research page + homepage cards. The filename
+// (slug) must match one of the `areas` enum values below, so a publication
+// can be tagged to the topic it belongs to.
+const research = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/research" }),
+  schema: z.object({
+    title: z.string(),
+    blurb: z.string(),
+    order: z.number().default(0),
+  }),
+});
+
+// Lab Life — photo gallery.
+const labLife = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/lab-life" }),
   schema: ({ image }) =>
     z.object({
       image: image(),
@@ -92,4 +104,4 @@ const gallery = defineCollection({
     }),
 });
 
-export const collections = { people, publications, gallery };
+export const collections = { people, publications, research, labLife };

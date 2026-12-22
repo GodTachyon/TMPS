@@ -11,13 +11,15 @@ watch the site update at http://localhost:4321 as you go.
 
 ## How this site is structured (so Claude gets it right)
 
-- **Content is Markdown** in `src/content/{people,publications,figures,gallery}/`. Schemas are in
+- **Content is Markdown** in `src/content/{people,publications,research,lab-life}/`. Schemas are in
   `src/content.config.ts` — Claude should keep frontmatter valid against them.
 - **Site identity** (name, PI, contact, nav, social) lives in `src/data/site.ts`.
-- **The research taxonomy** (topic/approach tags) is the `areas` enum in `src/content.config.ts`,
-  mirrored by labels/groups in `src/lib/content.ts`. The two must stay in sync.
+- **Research topics** are one Markdown file per topic in `src/content/research/` (`title` +
+  `blurb` + `order`). The filename (slug) must also appear in the `areas` enum in
+  `src/content.config.ts`, so a publication can be tagged to the topic it belongs to — the two
+  must stay in sync.
 - **Pages** are in `src/pages/`; **components** in `src/components/`. Most pages are data-driven, so
-  you rarely edit them directly — you edit content + `site.ts` + `lib/content.ts`.
+  you rarely edit them directly — you edit content + `site.ts`.
 
 ---
 
@@ -27,14 +29,16 @@ watch the site update at http://localhost:4321 as you go.
 > Institution: ___. University: ___. Contact email/phone/address: ___. One-sentence mission: ___.
 > Scholar/Twitter/GitHub links: ___.”
 
-## Step 2 — Research topics (the taxonomy)
+## Step 2 — Research topics
 
-Decide 3–6 topics and a couple of method/approach tags for your field.
+Each topic is one Markdown file in `src/content/research/` — `title`, `blurb`, `order`. These
+drive the Research page, the homepage "Research areas" cards, and the Publications filter chips,
+so adding, renaming, or reordering a topic is just editing files, no code changes.
 
-> **Prompt:** “Replace the example research taxonomy with mine. Topics: ___, ___, ___.
-> Approaches: ___, ___. Update the `areas` enum in `src/content.config.ts` and the matching
-> `AreaSlug` / `AREA_LABELS` / `RESEARCH_GROUPS` / `FILTER_GROUPS` in `src/lib/content.ts`, and the
-> homepage `themes` in `src/pages/index.astro`. Keep `review` and `letter` as publication-type tags.”
+> **Prompt:** “Replace the example research topics with mine: ___, ___, ___. Create one file per
+> topic in `src/content/research/` (filename = slug, e.g. `my-topic.md`), and add the matching
+> slugs to the `areas` enum in `src/content.config.ts` so publications can be tagged to them. Keep
+> `review` and `letter` as publication-type tags.”
 
 ## Step 3 — People
 
@@ -120,8 +124,21 @@ the right to (open-access/CC, or your own author-reuse rights).
 
 ## Step 6 — Lab Life photos
 
-> **Prompt:** “Add my photos in `src/assets/gallery/` as gallery entries with captions and dates.”
-Photos get a click-to-zoom lightbox automatically.
+Each photo is one Markdown file in `src/content/lab-life/`:
+
+```md
+---
+image: ../../assets/lab-life/<filename>.jpg
+caption: "A sentence about the photo."
+date: 2026-05-01
+featured: false
+---
+```
+
+Drop the image itself into `src/assets/lab-life/`, named to match the `image:` path.
+
+> **Prompt:** “Add my photos in `src/assets/lab-life/` as Lab Life entries with captions and
+> dates.” Photos get a click-to-zoom lightbox automatically.
 
 ## Step 7 — Logo & hero (make it yours)
 
