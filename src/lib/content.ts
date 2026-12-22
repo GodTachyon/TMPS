@@ -3,6 +3,13 @@ import { getCollection, type CollectionEntry } from "astro:content";
 export type Person = CollectionEntry<"people">;
 export type Publication = CollectionEntry<"publications">;
 export type Topic = CollectionEntry<"research">;
+export type Contact = CollectionEntry<"contact">["data"];
+
+/** Contact details — a single entry, src/content/contact/contact.md. */
+export async function getContact(): Promise<Contact> {
+  const [entry] = await getCollection("contact");
+  return entry.data;
+}
 
 // Tag vocabulary (must match the `areas` enum in content.config.ts). A paper may
 // carry several — a research topic (one .md file per topic in

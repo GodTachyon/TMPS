@@ -1,6 +1,8 @@
-// Site-wide singletons (identity, contact, social, navigation).
+// Site-wide identity and navigation singletons.
 // Kept here rather than in a content collection so layout components can
-// import them directly.
+// import them directly. Contact details (address/email/phone/social links)
+// live in src/content/contact/contact.md instead — see getContact() in
+// src/lib/content.ts.
 
 export interface NavItem {
   label: string;
@@ -15,17 +17,6 @@ export interface SiteConfig {
   university: string;
   url: string;
   description: string;
-  email: string;
-  phone?: string;
-  address: string[];
-  mapQuery: string;
-  social: {
-    scholar?: string;
-    website?: string;
-    linkedin?: string;
-    twitter?: string;
-    github?: string;
-  };
   nav: NavItem[];
 }
 
@@ -43,20 +34,6 @@ export const site: SiteConfig = {
     "innovations in thermal management. The REG combines a unique two-headed expertise, " +
     "specializing in thermal management in aeronautics, as well as process safety, mainly " +
     "dispersion and explosion research.",
-  email: "delphine.laboureur@vki.ac.be",
-  address: [
-    "Thermal Management and Process Safety Research Expertise Group",
-    "Environmental and Applied Fluid Dynamics Department",
-    "von Karman Institute",
-    "72 Chaussée de Waterloo",
-    "1640 Rhode-Saint-Genèse, Belgium",
-  ],
-  mapQuery: "72 Chaussee de Waterloo, 1640 Rhode-Saint-Genese, Belgium",
-  social: {
-    scholar: "https://scholar.google.com/citations?user=kU0VsS4AAAAJ&hl=fr",
-    website: "https://www.vki.ac.be",
-    linkedin: "https://www.linkedin.com/in/dlaboureur/",
-  },
   nav: [
     { label: "People", href: "/people" },
     { label: "Research", href: "/research" },

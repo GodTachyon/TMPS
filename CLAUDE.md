@@ -11,9 +11,11 @@ watch the site update at http://localhost:4321 as you go.
 
 ## How this site is structured (so Claude gets it right)
 
-- **Content is Markdown** in `src/content/{people,publications,research,lab-life}/`. Schemas are in
-  `src/content.config.ts` — Claude should keep frontmatter valid against them.
-- **Site identity** (name, PI, contact, nav, social) lives in `src/data/site.ts`.
+- **Content is Markdown** in `src/content/{people,publications,research,lab-life,contact}/`.
+  Schemas are in `src/content.config.ts` — Claude should keep frontmatter valid against them.
+- **Site identity** (name, PI, institution, university, URL, mission, nav) lives in
+  `src/data/site.ts`. **Contact details** (address, email, phone, map, social links) are a single
+  Markdown entry, `src/content/contact/contact.md`.
 - **Research topics** are one Markdown file per topic in `src/content/research/` (`title` +
   `blurb` + `order`). The filename (slug) must also appear in the `areas` enum in
   `src/content.config.ts`, so a publication can be tagged to the topic it belongs to — the two
@@ -23,11 +25,16 @@ watch the site update at http://localhost:4321 as you go.
 
 ---
 
-## Step 1 — Site identity
+## Step 1 — Site identity & contact
 
 > **Prompt:** “Fill in `src/data/site.ts` for my lab. Lab name: ___. Short name: ___. PI: ___.
-> Institution: ___. University: ___. Contact email/phone/address: ___. One-sentence mission: ___.
-> Scholar/Twitter/GitHub links: ___.”
+> Institution: ___. University: ___. One-sentence mission: ___. Then fill in
+> `src/content/contact/contact.md`: address: ___. Email/phone: ___. Website/Scholar/Twitter/
+> GitHub/LinkedIn links: ___.”
+
+Contact details are their own Markdown file, so updating the address, email, phone, or any social
+link later is just editing `src/content/contact/contact.md` — no code changes, and it updates the
+Contact page, the footer, and the Publications page's "View on Google Scholar" button at once.
 
 ## Step 2 — Research topics
 

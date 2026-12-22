@@ -2,13 +2,13 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import { site } from "../data/site";
-import { getPublications, getAreaCounts, getAreaLabels, getFilterGroups } from "../lib/content";
+import { getPublications, getAreaCounts, getAreaLabels, getFilterGroups, getContact } from "../lib/content";
 
 const pubs = await getPublications();
 const areaCounts = await getAreaCounts();
 const AREA_LABELS = await getAreaLabels();
 const FILTER_GROUPS = await getFilterGroups();
+const contact = await getContact();
 const areaChips = FILTER_GROUPS.flatMap((g) => g.slugs);
 
 const chip =
@@ -34,13 +34,13 @@ const filters = [
   />
   <div class="container-page py-12">
     {
-      site.social.scholar && (
+      contact.links.scholar && (
         <div class="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
           <p class="text-sm text-slate-700">
             The full, up-to-date list of publications is maintained on Google Scholar.
           </p>
           <a
-            href={site.social.scholar}
+            href={contact.links.scholar}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
