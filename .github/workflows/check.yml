@@ -1,0 +1,32 @@
+name: Check site builds
+
+# Builds the site for every pull request to main, without publishing it, so a
+# mistake (misspelled group, wrong image path, invalid link) shows up as a red
+# cross on the pull request instead of breaking the deploy after merging.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the check still running for it.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the site
+        run: npm run build
